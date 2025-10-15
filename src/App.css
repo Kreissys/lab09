@@ -1,38 +1,87 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* --- CONTENEDOR PRINCIPAL --- */
+.main-wrapper {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  height: 100vh;
+  background: linear-gradient(135deg, #cfe9ff, #eaf4ff);
+  padding: 20px;
 }
 
-.App-link {
-  color: #61dafb;
+/* --- CARD --- */
+.card {
+  width: 90%;
+  max-width: 700px;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #ffffff;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* --- ENCABEZADO --- */
+.card-header {
+  background: linear-gradient(90deg, #007bff, #00aaff);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* --- ANIMACIONES --- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeInUp 0.8s ease-in-out;
+}
+
+/* --- TABLA --- */
+.table {
+  background-color: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table-hover tbody tr {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.table-hover tbody tr:hover {
+  transform: scale(1.01);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  background-color: #eef6ff !important;
+}
+
+/* --- BOTONES --- */
+.btn {
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #dc3545, #ff6b6b);
+  border: none;
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, #ff4d4d, #ff7675);
+}
+
+/* --- ELIMINACIÓN SUAVE --- */
+tr.removing {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 0.3s ease;
+}
+
+/* --- ESTADO VACÍO --- */
+.empty-list-card {
+  padding: 25px;
+  border: 2px dashed #0d6efd;
+  border-radius: 10px;
+  background-color: #f0f8ff;
+  animation: fadeInUp 0.5s ease-out;
 }
